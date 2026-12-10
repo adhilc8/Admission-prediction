@@ -70,6 +70,11 @@
             <span class="check-box" aria-hidden="true"></span>
             <span>Include options up to 10% beyond my rank <small>A wider range for exploration</small></span>
           </label>
+          {% if model_ready %}<label class="check field-wide">
+            <input type="checkbox" name="estimate" {% if form.estimate %}checked{% endif %}>
+            <span class="check-box" aria-hidden="true"></span>
+            <span>Also show ML-estimated cutoffs <small>For course and college pairs with no published rank in this category</small></span>
+          </label>{% endif %}
           <button type="submit" id="submit-button"><span>Find matching options</span><span class="button-arrow" aria-hidden="true">↗</span></button>
         </form>
         {% if error %}<p class="error" role="alert"><span aria-hidden="true">!</span>{{ error }}</p>{% endif %}
@@ -94,7 +99,7 @@
       </div>
       {% if results %}
       <div class="table-wrap"><table><thead><tr><th>Course</th><th>College</th><th>Code</th><th>Category</th><th>2025 closing rank</th><th>Comparison</th></tr></thead><tbody>
-      {% for row in results %}<tr><td class="course-cell">{{ row.course }}</td><td class="college-cell">{{ row.college_name }}</td><td><span class="code-chip">{{ row.college_code }}</span></td><td>{{ row.category }}</td><td class="rank-cell">{{ row.closing_rank|int }}</td><td><span class="badge {% if row.status == 'Close to cutoff' %}near{% endif %}"><span class="badge-dot" aria-hidden="true"></span>{{ row.status }}</span></td></tr>{% endfor %}
+      {% for row in results %}<tr><td class="course-cell">{{ row.course }}</td><td class="college-cell">{{ row.college_name }}</td><td><span class="code-chip">{{ row.college_code }}</span></td><td>{{ row.category }}</td><td class="rank-cell">{% if row.estimated %}~{% endif %}{{ row.closing_rank|int }}</td><td><span class="badge {% if row.status == 'Close to cutoff' %}near{% elif row.estimated %}est{% endif %}"><span class="badge-dot" aria-hidden="true"></span>{{ row.status }}</span></td></tr>{% endfor %}
       </tbody></table></div>
       {% else %}<div class="empty-state"><span class="empty-icon" aria-hidden="true">⌕</span><p>No matches in this search yet.</p><span>Try another course, category, or college name.</span></div>{% endif %}
     </section>
@@ -102,7 +107,7 @@
 
     <details class="guide">
       <summary><span class="guide-icon" aria-hidden="true">?</span><span>How to read your results</span><span class="summary-plus" aria-hidden="true">+</span></summary>
-      <p>A smaller KEAM rank is better. “Within 2025 cutoff” means your rank is numerically less than or equal to the category closing rank in the published 2025 first phase. The optional 10% range is only for exploration. Missing category ranks are omitted. Actual allotments depend on current-year ranks, options submitted, seats, reservation rules, and allotment phase.</p>
+      <p>A smaller KEAM rank is better. “Within 2025 cutoff” means your rank is numerically less than or equal to the category closing rank in the published 2025 first phase. The optional 10% range is only for exploration. Missing category ranks are omitted unless you turn on ML estimates; a “~” rank is a model estimate (typical error about 6,900 ranks), not an official cutoff. Actual allotments depend on current-year ranks, options submitted, seats, reservation rules, and allotment phase.</p>
     </details>
 
     <footer><span>Source: CEE Kerala · KEAM 2025 Engineering First Phase Allotment, Last Rank Table (final)</span><a href="/download">Download cutoff data <span aria-hidden="true">↗</span></a></footer>

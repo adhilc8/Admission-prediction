@@ -1,0 +1,32 @@
+{
+  "records": 5010,
+  "random_split": {
+    "Baseline (mean rank)": {
+      "MAE": 16872.8,
+      "R2": -0.0
+    },
+    "Ridge Regression": {
+      "MAE": 6599.8,
+      "R2": 0.805
+    },
+    "Random Forest": {
+      "MAE": 6025.2,
+      "R2": 0.796
+    }
+  },
+  "unseen_course_college_pairs": {
+    "Baseline (mean rank)": {
+      "MAE": 17385.1,
+      "R2": -0.012
+    },
+    "Ridge Regression": {
+      "MAE": 6902.5,
+      "R2": 0.806
+    },
+    "Random Forest": {
+      "MAE": 7466.5,
+      "R2": 0.728
+    }
+  },
+  "saved_model": "Ridge Regression, trained on all records (chosen by lowest MAE on unseen course+college pairs)"
+}

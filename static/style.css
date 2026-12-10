@@ -225,3 +225,6 @@ footer a:hover { color: #ffffff; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+
+/* ML-estimated rows */
+.badge.est { background: rgba(255, 155, 122, .16); color: #ffb99f; border: 1px dashed rgba(255, 155, 122, .6); }
