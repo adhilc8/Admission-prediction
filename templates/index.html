@@ -42,7 +42,7 @@
 
     <div class="notice" role="note">
       <span class="notice-mark" aria-hidden="true">i</span>
-      <span><strong>A guide, not a guarantee.</strong> Past closing ranks can help you explore; future allotments may change.</span>
+      <span><strong>A guide, not a guarantee.</strong> The ML estimate is trained on published cutoff records. One year of data cannot validate future-year forecasts, and this is not an admission probability.</span>
     </div>
 
     <section class="finder-layout" aria-label="Admission search">
@@ -93,8 +93,8 @@
         <span class="count"><strong>{{ results|length }}</strong> matching options</span>
       </div>
       {% if results %}
-      <div class="table-wrap"><table><thead><tr><th>Course</th><th>College</th><th>Code</th><th>Category</th><th>2025 closing rank</th><th>Comparison</th></tr></thead><tbody>
-      {% for row in results %}<tr><td class="course-cell">{{ row.course }}</td><td class="college-cell">{{ row.college_name }}</td><td><span class="code-chip">{{ row.college_code }}</span></td><td>{{ row.category }}</td><td class="rank-cell">{{ row.closing_rank|int }}</td><td><span class="badge {% if row.status == 'Close to cutoff' %}near{% endif %}"><span class="badge-dot" aria-hidden="true"></span>{{ row.status }}</span></td></tr>{% endfor %}
+      <div class="table-wrap"><table><thead><tr><th>Course</th><th>College</th><th>Code</th><th>Category</th><th>2025 closing rank</th><th>ML-estimated cutoff</th><th>Comparison</th></tr></thead><tbody>
+      {% for row in results %}<tr><td class="course-cell">{{ row.course }}</td><td class="college-cell">{{ row.college_name }}</td><td><span class="code-chip">{{ row.college_code }}</span></td><td>{{ row.category }}</td><td class="rank-cell">{{ row.closing_rank|int }}</td><td class="rank-cell">{{ row.predicted_cutoff }}</td><td><span class="badge {% if row.status == 'Near ML estimate' %}near{% endif %}"><span class="badge-dot" aria-hidden="true"></span>{{ row.status }}</span></td></tr>{% endfor %}
       </tbody></table></div>
       {% else %}<div class="empty-state"><span class="empty-icon" aria-hidden="true">⌕</span><p>No matches in this search yet.</p><span>Try another course, category, or college name.</span></div>{% endif %}
     </section>
@@ -102,7 +102,7 @@
 
     <details class="guide">
       <summary><span class="guide-icon" aria-hidden="true">?</span><span>How to read your results</span><span class="summary-plus" aria-hidden="true">+</span></summary>
-      <p>A smaller KEAM rank is better. “Within 2025 cutoff” means your rank is numerically less than or equal to the category closing rank in the published 2025 first phase. The optional 10% range is only for exploration. Missing category ranks are omitted. Actual allotments depend on current-year ranks, options submitted, seats, reservation rules, and allotment phase.</p>
+      <p>A smaller KEAM rank is better. “Within ML estimate” means your rank is numerically less than or equal to the model-estimated cutoff; the optional 10% range is only for exploration. The table also shows the official 2025 closing rank for comparison. The Random Forest is trained on one year of cutoff data, so its estimates are educational only, not validated future-year forecasts or admission probabilities. Missing category ranks are omitted.</p>
     </details>
 
     <footer><span>Source: CEE Kerala · KEAM 2025 Engineering First Phase Allotment, Last Rank Table (final)</span><a href="/download">Download cutoff data <span aria-hidden="true">↗</span></a></footer>
