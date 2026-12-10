@@ -20,7 +20,7 @@ The repository has only one year of cutoff data. This is enough to demonstrate f
 2. Choose **Terminal → New Terminal**.
 3. If the terminal is not already in this folder, run:
 
-   `cd "C:\\Users\\adhil\\OneDrive\\Desktop\\projects\\mini project"`
+   `cd "C:\Users\adhil\OneDrive\Documents\projects\mini project"`
 
 4. Install dependencies:
 
